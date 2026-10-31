@@ -111,7 +111,7 @@
     // run (a few hundred gas) are left out. Bottom: both meters against the limits set by 220,000 gas paid.
     // Illustrative program only: the steps are invented; the costs and the counting rules are the real ones.
     function storageMeter() {
-        const TYPE = '10.5px "Golos Text", ui-sans-serif, system-ui, sans-serif';
+        const TYPE = '10.5px "Inter", ui-sans-serif, system-ui, sans-serif';
         const MONO = '10.5px ui-monospace, "SF Mono", Menlo, Consolas, monospace';
         const PAID = 220000, RATIO = 366, LIMIT = Math.floor(PAID / RATIO);
         // `op` is the instruction; the transaction's base cost is not one, so it is written in words.
@@ -152,11 +152,11 @@
                 const done = Math.max(0, Math.min(STEPS.length, Math.floor((t - START) / STEP) + 1));
                 const finished = done === STEPS.length, narrow = w < 480;
 
-                text(ctx, fit(ctx, ["A virtual machine bills each program for what it uses. What does this one use?", "What does this program use, and pay?", "What does it use?"], w - 2 * pad, "500"), pad, Y(0.085), C.ink, "left", "500");
+                text(ctx, fit(ctx, ["A virtual machine bills each program for what it uses. What does this one use?", "What does this program use, and pay?", "What does it use?"], w - 2 * pad, "600"), pad, Y(0.085), C.ink, "left", "600");
                 text(ctx, fit(ctx, ["Metered as it runs, identically on every node: gas for each instruction, bytes for each new slot or contract", "Metered as it runs: gas per instruction, bytes per new slot", "Metered as it runs"], w - 2 * pad), pad, Y(0.15), C.dim);
 
                 // The program, listed like a debugger, with what each instruction uses of each resource.
-                const colW = Math.max(width(ctx, narrow ? "Compute" : "Compute (gas)"), width(ctx, "92,000", "500")) + 14;
+                const colW = Math.max(width(ctx, narrow ? "Compute" : "Compute (gas)"), width(ctx, "92,000", "600")) + 14;
                 const cBytes = w - pad, cGas = cBytes - colW - (narrow ? 4 : 14);
                 const opX = pad + 16, whyX = narrow ? 0 : pad + 16 + Math.min(116, (w - 2 * pad) * 0.22);
                 const hy = Y(0.225);
@@ -178,7 +178,7 @@
                     if (!ran) return;
                     if (whyX) text(ctx, fit(ctx, s.why, cGas - colW - whyX - 6), whyX, y, C.dim);
                     text(ctx, fmt(s.gas), cGas, y, C.ink, "right");
-                    text(ctx, s.bytes ? `+${s.bytes}` : "+0", cBytes, y, s.bytes ? C.accent : C.dim, "right", s.bytes ? "500" : "");
+                    text(ctx, s.bytes ? `+${s.bytes}` : "+0", cBytes, y, s.bytes ? C.accent : C.dim, "right", s.bytes ? "600" : "");
                 });
 
                 // Two meters, one budget: each fills toward its own limit, both set by the gas the transaction paid.
@@ -196,15 +196,15 @@
                     const y = Y(0.7 + k * 0.105), ry = y + Y(0.04);
                     const pct = `${Math.round(m.share * 100)}% of its limit`;
                     const lit = finished && k === dominant;
-                    text(ctx, pct, w - pad, y, lit ? C.accent : C.ink, "right", lit ? "500" : "");
-                    text(ctx, fit(ctx, m.titles, w - 2 * pad - width(ctx, pct, "500") - 12, m.mine ? "500" : ""), pad, y, m.mine ? C.ink : C.dim, "left", m.mine ? "500" : "");
+                    text(ctx, pct, w - pad, y, lit ? C.accent : C.ink, "right", lit ? "600" : "");
+                    text(ctx, fit(ctx, m.titles, w - 2 * pad - width(ctx, pct, "600") - 12, m.mine ? "600" : ""), pad, y, m.mine ? C.ink : C.dim, "left", m.mine ? "600" : "");
                     ctx.fillStyle = C.leader;
                     ctx.fillRect(pad, ry - 3, w - 2 * pad, 6);
                     ctx.fillStyle = m.mine ? C.accent : C.ink;
                     ctx.fillRect(pad, ry - 3, (w - 2 * pad) * Math.min(1, m.share), 6);
                 });
                 if (finished) {
-                    text(ctx, fit(ctx, [`Pays for its dominant resource, storage: ${bytes} B × 366 = ${fmt(bytes * RATIO)} gas, not ${fmt(gas)}`, `Pays for storage, its dominant resource: ${fmt(bytes * RATIO)} gas`, `Pays for its dominant resource: ${fmt(bytes * RATIO)} gas`, `Pays ${fmt(bytes * RATIO)} gas, for storage`], w - 2 * pad, "500"), pad, Y(0.945), C.accent, "left", "500");
+                    text(ctx, fit(ctx, [`Pays for its dominant resource, storage: ${bytes} B × 366 = ${fmt(bytes * RATIO)} gas, not ${fmt(gas)}`, `Pays for storage, its dominant resource: ${fmt(bytes * RATIO)} gas`, `Pays for its dominant resource: ${fmt(bytes * RATIO)} gas`, `Pays ${fmt(bytes * RATIO)} gas, for storage`], w - 2 * pad, "600"), pad, Y(0.945), C.accent, "left", "600");
                 } else {
                     text(ctx, fit(ctx, ["Pays for the resource it uses the largest share of", "Pays for its dominant resource"], w - 2 * pad), pad, Y(0.945), C.dim);
                 }
@@ -222,7 +222,7 @@
     function linkQuality() {
         const rand = rng(11);
         // A size below the other cards' labels: this figure carries more text.
-        const TYPE = '10.5px "Golos Text", ui-sans-serif, system-ui, sans-serif';
+        const TYPE = '10.5px "Inter", ui-sans-serif, system-ui, sans-serif';
         const SPEEDS = ["600 kbps", "200 kbps"];
         const TRAVEL = 2, CAP = 4, MAX = 2.5;
         // p: delivery odds at each speed; fast: share of sends at 600 kbps; etx and share: the fixed figures.
@@ -251,16 +251,16 @@
         function bars(ctx, y, titles, strong, parts, total, working) {
             const pick = total(links[0]) <= total(links[1]) ? 0 : 1;
             const lit = strong ? C.accent : C.ink;
-            ctx.font = `500 ${TYPE}`;
+            ctx.font = `600 ${TYPE}`;
             const verdict = `picks ${links[pick].name}`;
-            text(ctx, verdict, w - pad, y, lit, "right", "500");
+            text(ctx, verdict, w - pad, y, lit, "right", "600");
             const room = w - 2 * pad - ctx.measureText(verdict).width - 12;
-            ctx.font = `${strong ? "500" : ""} ${TYPE}`;
-            text(ctx, fit(ctx, titles, room), pad, y, strong ? C.ink : C.dim, "left", strong ? "500" : "");
+            ctx.font = `${strong ? "600" : ""} ${TYPE}`;
+            text(ctx, fit(ctx, titles, room), pad, y, strong ? C.ink : C.dim, "left", strong ? "600" : "");
             const bx = pad + 18, bw = (w - pad - 30 - bx) / MAX;
             links.forEach((l, n) => {
                 const ry = Math.round(y + h * (0.065 + n * 0.06));
-                text(ctx, l.name, pad, ry + 4, n === pick ? lit : C.dim, "left", n === pick ? "500" : "");
+                text(ctx, l.name, pad, ry + 4, n === pick ? lit : C.dim, "left", n === pick ? "600" : "");
                 let x = bx;
                 parts(l).forEach(([value, k]) => {
                     ctx.fillStyle = tint(k);
@@ -268,10 +268,10 @@
                     x += value * bw;
                 });
                 const result = total(l).toFixed(1);
-                text(ctx, result, w - pad, ry + 4, n === pick ? lit : C.dim, "right", n === pick ? "500" : "");
+                text(ctx, result, w - pad, ry + 4, n === pick ? lit : C.dim, "right", n === pick ? "600" : "");
                 // The working, e.g. "20% × 2.5 + 80% × 1.0 =", when it fits after the bar.
                 if (working) {
-                    ctx.font = `500 ${TYPE}`;
+                    ctx.font = `600 ${TYPE}`;
                     const rx = w - pad - ctx.measureText(result).width - 4;
                     ctx.font = TYPE;
                     const sum = `${working(l)} =`;
@@ -308,9 +308,9 @@
             draw(ctx) {
                 ctx.textBaseline = "alphabetic";
                 ctx.lineWidth = 1;
-                ctx.font = `500 ${TYPE}`;
+                ctx.font = `600 ${TYPE}`;
                 const ask = fit(ctx, ["Which neighbor should the meter send through?", "Which neighbor should it send through?"], w - 2 * pad);
-                text(ctx, ask, pad, Math.round(h * 0.085), C.ink, "left", "500");
+                text(ctx, ask, pad, Math.round(h * 0.085), C.ink, "left", "600");
 
                 // The meter on the left, a lane per speed to each neighbor, and the packets on them.
                 const [x0, x1] = lane();
@@ -322,7 +322,7 @@
                     const a = laneY(n, 0) - 9, b = laneY(n, 1) + 9;
                     ctx.strokeStyle = C.ink;
                     ctx.strokeRect(w - pad - NODE + 0.5, a + 0.5, NODE, b - a);
-                    text(ctx, l.name, w - pad - NODE / 2, Math.round((a + b) / 2) + 4, C.ink, "center", "500");
+                    text(ctx, l.name, w - pad - NODE / 2, Math.round((a + b) / 2) + 4, C.ink, "center", "600");
                     SPEEDS.forEach((speed, k) => {
                         const y = laneY(n, k);
                         text(ctx, speed, pad + BOX + 10, y + 4, tint(k));
@@ -375,7 +375,7 @@
     // make 600 kbps preferred" are invented. The story replays the same way each loop: draws happen only when a
     // packet is sent, from a reseeded generator.
     function fasterSpeeds(seed = 82) {
-        const TYPE = '10.5px "Golos Text", ui-sans-serif, system-ui, sans-serif';
+        const TYPE = '10.5px "Inter", ui-sans-serif, system-ui, sans-serif';
         const LOOP = 16, EVERY = 0.32, TRAVEL = 1.4, BETTER = [1.5, 5.5], STREAK = 4, LOW = -10, HIGH = 16;
         const SPEEDS = ["600 kbps", "25 kbps"], LEVELS = ["600", "25"];
         const tint = (k) => (k === 0 ? C.ink : C.mid);
@@ -424,8 +424,8 @@
         // One method's speed over time: a title, then a line between a 600 kbps level and a 25 kbps level,
         // labelled at the left with both levels and at the right with the speed it is on now.
         function strip(ctx, y, titles, strong, steps) {
-            ctx.font = `${strong ? "500" : ""} ${TYPE}`;
-            text(ctx, fit(ctx, titles, w - 2 * pad), pad, y, strong ? C.ink : C.dim, "left", strong ? "500" : "");
+            ctx.font = `${strong ? "600" : ""} ${TYPE}`;
+            text(ctx, fit(ctx, titles, w - 2 * pad), pad, y, strong ? C.ink : C.dim, "left", strong ? "600" : "");
             const hi = Math.round(y + h * 0.035), lo = Math.round(y + h * 0.095), color = strong ? C.accent : C.ink;
             const x0 = pad + 28, x1 = w - pad - 58, X = (at) => x0 + (Math.min(at, LOOP) / LOOP) * (x1 - x0);
             // The signal improving, shaded as far as the story has got.
@@ -457,7 +457,7 @@
                 level = y1;
                 now = y1 === hi ? 0 : 1;
             });
-            text(ctx, SPEEDS[now], w - pad, (now === 0 ? hi : lo) + 4, color, "right", "500");
+            text(ctx, SPEEDS[now], w - pad, (now === 0 ? hi : lo) + 4, color, "right", "600");
             return [X, lo];
         }
 
@@ -477,11 +477,11 @@
             draw(ctx) {
                 ctx.textBaseline = "alphabetic";
                 ctx.lineWidth = 1;
-                ctx.font = `500 ${TYPE}`;
-                text(ctx, fit(ctx, ["Which speed should the meter send at?", "Which speed should it send at?"], w - 2 * pad), pad, Math.round(h * 0.08), C.ink, "left", "500");
+                ctx.font = `600 ${TYPE}`;
+                text(ctx, fit(ctx, ["Which speed should the meter send at?", "Which speed should it send at?"], w - 2 * pad), pad, Math.round(h * 0.08), C.ink, "left", "600");
 
                 // The link: a lane per speed, labelled above, with the preferred one marked.
-                ctx.font = `500 ${TYPE}`;
+                ctx.font = `600 ${TYPE}`;
                 const node = Math.ceil(ctx.measureText("Neighbor").width) + 14;
                 const lx0 = pad + BOX + 10, lx1 = w - pad - node - 10;
                 const laneY = (k) => Math.round(h * (k === 0 ? 0.185 : 0.27));
@@ -493,9 +493,9 @@
                 text(ctx, "Neighbor", w - pad - node / 2, Math.round((top + bottom) / 2) + 4, C.ink, "center");
                 SPEEDS.forEach((speed, k) => {
                     const y = laneY(k);
-                    text(ctx, speed, lx0, y - 7, C.ink, "left", k === preferred ? "500" : "");
+                    text(ctx, speed, lx0, y - 7, C.ink, "left", k === preferred ? "600" : "");
                     if (k === preferred) {
-                        ctx.font = `500 ${TYPE}`;
+                        ctx.font = `600 ${TYPE}`;
                         text(ctx, "preferred", lx0 + ctx.measureText(speed).width + 6, y - 7, C.dim);
                     }
                     ctx.setLineDash([1, 4]);
@@ -565,7 +565,7 @@
     // results (its Figure 3; its text swaps the two scenarios, the figure and the master's thesis agree on these).
     // Illustrative crowd only: positions and interests are invented; both rules are run on it as written.
     function diffusion() {
-        const TYPE = '10.5px "Golos Text", ui-sans-serif, system-ui, sans-serif';
+        const TYPE = '10.5px "Inter", ui-sans-serif, system-ui, sans-serif';
         // [x, y, interest] in a unit box; phones closer than RANGE (with x scaled by ASPECT) are in radio range.
         const CROWD = [[0.326, 0.5, 0], [0.389, 0.42, 1], [0.274, 0.4, 0], [0.411, 0.58, 1], [0.305, 0.62, 2], [0.358, 0.7, 0],
             [0.242, 0.55, 2], [0.453, 0.48, 0], [0.789, 0.3, 3], [0.663, 0.3, 2], [0.916, 0.3, 2], [0.789, 0.06, 3],
@@ -622,8 +622,8 @@
 
         // One crowd with one rule's seeds, the offer travelling one hop, and how many interested phones it reached.
         function panel(ctx, rule, x0, x1, y0, y1, fade) {
-            ctx.font = `${rule.strong ? "500" : ""} ${TYPE}`;
-            text(ctx, fit(ctx, rule.titles, x1 - x0), x0, y0 - 9, rule.strong ? C.ink : C.dim, "left", rule.strong ? "500" : "");
+            ctx.font = `${rule.strong ? "600" : ""} ${TYPE}`;
+            text(ctx, fit(ctx, rule.titles, x1 - x0), x0, y0 - 9, rule.strong ? C.ink : C.dim, "left", rule.strong ? "600" : "");
             const r = Math.max(2.5, Math.min(3.5, (x1 - x0) / 80));
             const P = (i) => [x0 + r + 4 + CROWD[i][0] * (x1 - x0 - 2 * r - 8), y0 + r + 4 + CROWD[i][1] * (y1 - y0 - 2 * r - 8)];
             ctx.strokeStyle = C.leader;
@@ -647,9 +647,9 @@
             });
             ctx.globalAlpha = 1;
             const got = CROWD.filter((c, i) => c[2] > 0 && rule.at[i] <= t && fade > 0).length;
-            ctx.font = `${rule.strong ? "500" : ""} ${TYPE}`;
+            ctx.font = `${rule.strong ? "600" : ""} ${TYPE}`;
             const count = fit(ctx, [`reached ${got} of ${interested} interested`, `${got} of ${interested} interested`, `${got}/${interested}`], x1 - x0);
-            text(ctx, count, x0, y1 + 16, rule.strong ? C.ink : C.dim, "left", rule.strong ? "500" : "");
+            text(ctx, count, x0, y1 + 16, rule.strong ? C.ink : C.dim, "left", rule.strong ? "600" : "");
         }
 
         // Key for the shading: not interested, more interested, seed, got the offer.
@@ -678,8 +678,8 @@
             draw(ctx) {
                 ctx.textBaseline = "alphabetic";
                 ctx.lineWidth = 1;
-                ctx.font = `500 ${TYPE}`;
-                text(ctx, fit(ctx, ["Who should get the restaurant offer first?", "Who should get the offer first?"], w - 2 * pad), pad, Math.round(h * 0.075), C.ink, "left", "500");
+                ctx.font = `600 ${TYPE}`;
+                text(ctx, fit(ctx, ["Who should get the restaurant offer first?", "Who should get the offer first?"], w - 2 * pad), pad, Math.round(h * 0.075), C.ink, "left", "600");
                 legend(ctx, Math.round(h * 0.14));
 
                 // The same crowd under each rule, side by side.
@@ -690,8 +690,8 @@
 
                 // The paper's results: share of users' interest reached, per scenario.
                 const hy = Math.round(h * 0.635);
-                ctx.font = `500 ${TYPE}`;
-                text(ctx, fit(ctx, ["Real results, from the paper's simulations (the toy crowd above exaggerates the gap)", "Real results, from the paper's simulations", "Real results (paper)"], w - 2 * pad), pad, hy, C.ink, "left", "500");
+                ctx.font = `600 ${TYPE}`;
+                text(ctx, fit(ctx, ["Real results, from the paper's simulations (the toy crowd above exaggerates the gap)", "Real results, from the paper's simulations", "Real results (paper)"], w - 2 * pad), pad, hy, C.ink, "left", "600");
                 ctx.font = TYPE;
                 text(ctx, fit(ctx, ["Share of users' interest reached: each person counts by how much they care", "Share of interest reached, weighted by how much each person cares", "Share of interest reached"], w - 2 * pad), pad, hy + 15, C.dim);
                 ctx.strokeStyle = C.line;
@@ -703,12 +703,12 @@
                     text(ctx, fit(ctx, names, w - 2 * pad), pad, gy, C.dim);
                     [["Usual", usual, C.ink], ["Paper", paper, C.accent]].forEach(([name, value, color], k) => {
                         const ry = Math.round(gy + h * (0.036 + k * 0.034));
-                        text(ctx, name, pad, ry + 4, k ? C.ink : C.dim, "left", k ? "500" : "");
+                        text(ctx, name, pad, ry + 4, k ? C.ink : C.dim, "left", k ? "600" : "");
                         ctx.fillStyle = C.leader;
                         ctx.fillRect(bx0, ry - 3, bx1 - bx0, 6);
                         ctx.fillStyle = color;
                         ctx.fillRect(bx0, ry - 3, ((bx1 - bx0) * value) / 100, 6);
-                        text(ctx, `${value}%`, w - pad, ry + 4, k ? C.ink : C.dim, "right", k ? "500" : "");
+                        text(ctx, `${value}%`, w - pad, ry + 4, k ? C.ink : C.dim, "right", k ? "600" : "");
                     });
                 });
             },
@@ -723,7 +723,7 @@
     // Illustrative model only: the 10 ms window, the intervals, the channels and the losses are invented, and the
     // relays are assumed to be battery meters on their own schedules.
     function battery() {
-        const TYPE = '10.5px "Golos Text", ui-sans-serif, system-ui, sans-serif';
+        const TYPE = '10.5px "Inter", ui-sans-serif, system-ui, sans-serif';
         const WINDOW = 0.01, SPAN = 12, SPEED = 1.5, LOSS = 0.25, HOLD = 2.5;
         const OPTIONS = [0.25, 1, 4];
         const ROWS = [["Meter", 0.05], ["Relay 1", 0.35], ["Relay 2", 0.7], ["Collector", null]];
@@ -783,8 +783,8 @@
                 const { T, ready, hops, done, t } = trip;
                 ctx.textBaseline = "alphabetic";
                 ctx.lineWidth = 1;
-                ctx.font = `500 ${TYPE}`;
-                text(ctx, fit(ctx, ["How does a meter on a 20-year battery still pass its readings along?", "How does a 20-year meter pass readings along?", "Passing readings on a 20-year battery"], w - 2 * pad), pad, Math.round(h * 0.075), C.ink, "left", "500");
+                ctx.font = `600 ${TYPE}`;
+                text(ctx, fit(ctx, ["How does a meter on a 20-year battery still pass its readings along?", "How does a 20-year meter pass readings along?", "Passing readings on a 20-year battery"], w - 2 * pad), pad, Math.round(h * 0.075), C.ink, "left", "600");
 
                 // Key, two lines: what each mark means, then how a reading moves and what "ch" is.
                 const ky = Math.round(h * 0.135), wide = w > 480;
@@ -856,13 +856,13 @@
                 if (t >= ready) { ctx.fillStyle = C.accent; dot(ctx, X(Math.min(t, done)), rowY(t >= done ? ROWS.length - 1 : row), 3.5); ctx.fill(); }
 
                 const sy = Math.round(h * 0.6);
-                ctx.font = `500 ${TYPE}`;
+                ctx.font = `600 ${TYPE}`;
                 const retries = hops.filter((hp) => !hp.ok).length;
                 const on = `Listening ${pct(WINDOW / T)} of the time`;
                 const took = `${secs(done - ready)}${retries ? `, ${retries} retr${retries > 1 ? "ies" : "y"}` : ""}`;
                 const trail = t >= done ? `this reading took ${took}` : t >= ready ? "reading on its way" : "waiting for a reading";
                 const brief = `Listening ${pct(WINDOW / T)} · ${t >= done ? took : "on its way"}`;
-                text(ctx, fit(ctx, [`Wake every ${secs(T)} · ${on.toLowerCase()} · ${trail}`, `${on} · ${trail}`, brief], w - 2 * pad), pad, sy, C.ink, "left", "500");
+                text(ctx, fit(ctx, [`Wake every ${secs(T)} · ${on.toLowerCase()} · ${trail}`, `${on} · ${trail}`, brief], w - 2 * pad), pad, sy, C.ink, "left", "600");
 
                 // The trade-off: radio-on time drains the battery, sleeping longer delays readings.
                 const cy = Math.round(h * 0.665), cx = [pad, pad + (w > 480 ? 84 : 56)], gw = (x1 - cx[1] - 16) / 2;
@@ -875,14 +875,14 @@
                 OPTIONS.forEach((T2, k) => {
                     const y = Math.round(h * (0.73 + k * 0.08)), sel = k === pick;
                     const values = [[WINDOW / T2, WINDOW / OPTIONS[0], pct(WINDOW / T2)], [(SLEEPERS * T2) / 2, (SLEEPERS * OPTIONS[OPTIONS.length - 1]) / 2, secs((SLEEPERS * T2) / 2)]];
-                    text(ctx, `${sel ? "▸ " : ""}${secs(T2)}`, cx[0], y + 4, sel ? C.ink : C.dim, "left", sel ? "500" : "");
+                    text(ctx, `${sel ? "▸ " : ""}${secs(T2)}`, cx[0], y + 4, sel ? C.ink : C.dim, "left", sel ? "600" : "");
                     values.forEach(([v, max, label], j) => {
                         const bx = cx[1] + j * (gw + 16), bw = gw - 44;
                         ctx.fillStyle = C.leader;
                         ctx.fillRect(bx, y - 3, bw, 6);
                         ctx.fillStyle = sel ? C.ink : C.mid;
                         ctx.fillRect(bx, y - 3, Math.max(1.5, (bw * v) / max), 6);
-                        text(ctx, label, bx + gw, y + 4, sel ? C.ink : C.dim, "right", sel ? "500" : "");
+                        text(ctx, label, bx + gw, y + 4, sel ? C.ink : C.dim, "right", sel ? "600" : "");
                     });
                 });
             },

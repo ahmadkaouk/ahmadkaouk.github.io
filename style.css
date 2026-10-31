@@ -1,13 +1,13 @@
 @font-face {
-    font-family: "Golos Text";
+    font-family: "Inter";
     font-style: normal;
-    font-weight: 400 900;
+    font-weight: 100 900;
     font-display: swap;
-    src: url("/assets/fonts/golos-text-variable.woff2") format("woff2");
+    src: url("/assets/fonts/inter-variable.woff2") format("woff2");
 }
 
 :root {
-    --sans: "Golos Text", ui-sans-serif, system-ui, sans-serif;
+    --sans: "Inter", ui-sans-serif, system-ui, sans-serif;
     --bg: #ffffff;
     --ink: #1f1c18;
     --text: #2b2723;
